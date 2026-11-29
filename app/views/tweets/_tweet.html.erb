@@ -1,0 +1,13 @@
+<div class="mb-3 card card-body">
+    <%= tweet.body %>
+     <div class="me-4">
+        <%= image_tag tweet.twitter_account.image, class: "rounded-circle me-2", width: 40, height: 40 if tweet.twitter_account.image.present? %>
+        <%= link_to "@#{tweet.twitter_account.username}", "https://twitter.com/#{tweet.twitter_account.username}", target: "_blank" %>
+    </div>
+
+    <% if tweet.published? %>
+        <%= link_to "View Tweet", "https://twitter.com/#{tweet.twitter_account.username}/status/#{tweet.tweet_id}", target: "_blank" %>
+    <% else %>
+        Scheduled for <%= tweet.publish_at.strftime("%B %d, %Y %H:%M") %>
+    <% end %>
+</div>
