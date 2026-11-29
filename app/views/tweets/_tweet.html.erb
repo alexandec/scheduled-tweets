@@ -9,5 +9,6 @@
         <%= link_to "View Tweet", "https://twitter.com/#{tweet.twitter_account.username}/status/#{tweet.tweet_id}", target: "_blank" %>
     <% else %>
         Scheduled for <%= tweet.publish_at.strftime("%B %d, %Y %H:%M") %>
+        <%= link_to "Edit Tweet", edit_tweet_path(tweet) %>
     <% end %>
 </div>
