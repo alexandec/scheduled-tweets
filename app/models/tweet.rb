@@ -12,4 +12,15 @@ class Tweet < ApplicationRecord
   def published?
     tweet_id?
   end
+
+  def publish_to_twitter!
+    # Twitter API access isn't free, so in development we fake the post.
+    if Rails.env.development?
+      Rails.logger.info "[FAKE TWEET] @#{twitter_account.username}: #{body}"
+      update(tweet_id: SecureRandom.random_number(10**18).to_s)
+    else
+      tweet = twitter_account.client.update(body)
+      update(tweet_id: tweet.id)
+    end
+  end
 end
